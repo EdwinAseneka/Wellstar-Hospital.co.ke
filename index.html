@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -41,6 +40,105 @@
             color: var(--dark-color);
             line-height: 1.6;
             background-color: var(--light-color);
+            position: relative;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* ====== COLORFUL ANIMATED BACKGROUND (treatment exercise theme) ====== */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255, 107, 107, 0.3) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(13, 110, 253, 0.3) 0%, transparent 40%),
+                radial-gradient(circle at 40% 80%, rgba(25, 135, 84, 0.25) 0%, transparent 45%),
+                radial-gradient(circle at 70% 20%, rgba(255, 193, 7, 0.25) 0%, transparent 45%),
+                radial-gradient(circle at 10% 90%, rgba(220, 53, 69, 0.2) 0%, transparent 40%),
+                radial-gradient(circle at 90% 10%, rgba(13, 202, 240, 0.25) 0%, transparent 45%),
+                linear-gradient(135deg, #e0f2fe 0%, #fce4ec 25%, #e8f5e9 50%, #fff3e0 75%, #f3e5f5 100%);
+            z-index: -3;
+            animation: bgPulse 12s ease-in-out infinite alternate;
+        }
+
+        @keyframes bgPulse {
+            0% { opacity: 0.85; transform: scale(1) rotate(0deg); }
+            100% { opacity: 1; transform: scale(1.03) rotate(2deg); }
+        }
+
+        /* Moving exercise silhouettes / objects */
+        .exercise-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .exercise-bg .figure {
+            position: absolute;
+            font-size: 3.5rem;
+            opacity: 0.25;
+            color: rgba(13, 110, 253, 0.7);
+            animation: floatMove 18s linear infinite;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            filter: drop-shadow(0 0 8px rgba(13, 110, 253, 0.4));
+            will-change: transform;
+        }
+
+        .exercise-bg .figure i {
+            display: block;
+            animation: bob 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes bob {
+            0% { transform: translateY(0px) rotate(0deg) scale(1); }
+            100% { transform: translateY(-15px) rotate(5deg) scale(1.08); }
+        }
+
+        @keyframes floatMove {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(40px, -30px) rotate(15deg); }
+            50% { transform: translate(80px, 20px) rotate(-10deg); }
+            75% { transform: translate(20px, 50px) rotate(10deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+
+        /* Different positions, colors, delays */
+        .fig1 { top: 8%; left: 5%; font-size: 4rem; color: #ff6b6b; animation-duration: 20s; animation-delay: 0s; opacity: 0.28; }
+        .fig2 { top: 20%; right: 8%; font-size: 4.5rem; color: #0d6efd; animation-duration: 24s; animation-delay: -3s; opacity: 0.25; }
+        .fig3 { bottom: 15%; left: 12%; font-size: 3.8rem; color: #198754; animation-duration: 22s; animation-delay: -7s; opacity: 0.26; }
+        .fig4 { bottom: 25%; right: 15%; font-size: 4.2rem; color: #ffc107; animation-duration: 19s; animation-delay: -5s; opacity: 0.25; }
+        .fig5 { top: 45%; left: 45%; font-size: 5rem; color: #dc3545; animation-duration: 28s; animation-delay: -2s; opacity: 0.22; }
+        .fig6 { top: 60%; left: 25%; font-size: 3.8rem; color: #0dcaf0; animation-duration: 23s; animation-delay: -9s; opacity: 0.26; }
+        .fig7 { top: 12%; left: 70%; font-size: 4rem; color: #6f42c1; animation-duration: 21s; animation-delay: -6s; opacity: 0.25; }
+        .fig8 { bottom: 8%; right: 5%; font-size: 4.2rem; color: #fd7e14; animation-duration: 26s; animation-delay: -12s; opacity: 0.24; }
+        .fig9 { top: 75%; left: 80%; font-size: 3.6rem; color: #20c997; animation-duration: 17s; animation-delay: -4s; opacity: 0.27; }
+        .fig10 { top: 30%; left: 85%; font-size: 3.9rem; color: #e83e8c; animation-duration: 25s; animation-delay: -14s; opacity: 0.24; }
+
+        /* Each figure gets a slightly different motion path via individual transforms */
+        .fig1 i { animation-delay: 0s; }
+        .fig2 i { animation-delay: 0.5s; }
+        .fig3 i { animation-delay: 1s; }
+        .fig4 i { animation-delay: 1.5s; }
+        .fig5 i { animation-delay: 2s; }
+        .fig6 i { animation-delay: 0.3s; }
+        .fig7 i { animation-delay: 0.8s; }
+        .fig8 i { animation-delay: 1.2s; }
+        .fig9 i { animation-delay: 1.7s; }
+        .fig10 i { animation-delay: 2.2s; }
+
+        /* Make all main content sit above background */
+        header, main, footer, section, .container, nav, .top-bar {
+            position: relative;
+            z-index: 1;
         }
 
         h1, h2, h3, h4, h5, h6 {
@@ -1266,14 +1364,28 @@
     </style>
 </head>
 <body>
+    <!-- Animated exercise background figures -->
+    <div class="exercise-bg" aria-hidden="true">
+        <div class="figure fig1"><i class="fas fa-running"></i></div>
+        <div class="figure fig2"><i class="fas fa-dumbbell"></i></div>
+        <div class="figure fig3"><i class="fas fa-bicycle"></i></div>
+        <div class="figure fig4"><i class="fas fa-heartbeat"></i></div>
+        <div class="figure fig5"><i class="fas fa-swimmer"></i></div>
+        <div class="figure fig6"><i class="fas fa-walking"></i></div>
+        <div class="figure fig7"><i class="fas fa-basketball-ball"></i></div>
+        <div class="figure fig8"><i class="fas fa-hiking"></i></div>
+        <div class="figure fig9"><i class="fas fa-meditation"></i></div>
+        <div class="figure fig10"><i class="fas fa-yoga"></i></div>
+    </div>
+
     <!-- Header Section -->
     <header>
         <div class="top-bar">
             <div class="container">
                 <div class="contact-info">
                     <span><i class="fas fa-phone"></i> Emergency: +254 711 222 333</span>
-<span><i class="fas fa-envelope"></i> info@wellstarhospital.co.ke</span>
-<span><i class="fas fa-map-marker-alt"></i> Utawala Shopping Mall, Eastern Bypass, Nairobi</span>
+                    <span><i class="fas fa-envelope"></i> info@wellstarhospital.co.ke</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Utawala Shopping Mall, Eastern Bypass, Nairobi</span>
                 </div>
                 <div class="social-icons">
                     <a href="#"><i class="fab fa-facebook-f"></i></a>
@@ -1283,7 +1395,609 @@
                 </div>
             </div>
         </div>
-        
+        <nav>
+            <div class="container">
+                <div class="logo">
+                    <h1>WELLSTAR<span>.</span></h1>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#departments">Departments</a></li>
+                    <li><a href="#doctors">Doctors</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#appointment" class="appointment-btn">Appointment</a></li>
+                </ul>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-slider">
+            <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1538108149393-fbbd81895907?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1551076805-e1869033e561?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <h2>Quality Healthcare For A Better Tomorrow</h2>
+                <p>We provide comprehensive medical services with state-of-the-art facilities and compassionate care.</p>
+                <a href="#appointment" class="btn">Book Appointment</a>
+            </div>
+        </div>
+        <div class="slider-controls">
+            <button id="prevSlide"><i class="fas fa-chevron-left"></i></button>
+            <button id="nextSlide"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="feature-box">
+                <div class="icon"><i class="fas fa-ambulance"></i></div>
+                <h3>Emergency Care</h3>
+                <p>24/7 emergency services with rapid response teams.</p>
+            </div>
+            <div class="feature-box">
+                <div class="icon"><i class="fas fa-user-md"></i></div>
+                <h3>Expert Doctors</h3>
+                <p>Highly qualified specialists dedicated to your health.</p>
+            </div>
+            <div class="feature-box">
+                <div class="icon"><i class="fas fa-microscope"></i></div>
+                <h3>Modern Lab</h3>
+                <p>Advanced diagnostic testing for accurate results.</p>
+            </div>
+            <div class="feature-box">
+                <div class="icon"><i class="fas fa-pills"></i></div>
+                <h3>Pharmacy</h3>
+                <p>On-site pharmacy stocked with essential medications.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Hospital Team">
+            </div>
+            <div class="about-content">
+                <h2 class="section-title">About <span>Wellstar</span></h2>
+                <p>Wellstar Hospital has been providing exceptional healthcare services to the Nairobi community for over 15 years. Our commitment to excellence, combined with cutting-edge technology and a patient-centered approach, makes us a trusted choice for families.</p>
+                <div class="about-stats">
+                    <div class="stat">
+                        <h3>15+</h3>
+                        <p>Years of Service</p>
+                    </div>
+                    <div class="stat">
+                        <h3>50k+</h3>
+                        <p>Happy Patients</p>
+                    </div>
+                    <div class="stat">
+                        <h3>120+</h3>
+                        <p>Expert Staff</p>
+                    </div>
+                    <div class="stat">
+                        <h3>24/7</h3>
+                        <p>Emergency Care</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Our <span>Services</span></h2>
+            <p class="section-subtitle">Comprehensive medical services tailored to your needs</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-heartbeat"></i></div>
+                    <h3>Cardiology</h3>
+                    <p>Complete heart care from diagnostics to advanced treatment.</p>
+                    <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-bone"></i></div>
+                    <h3>Orthopedics</h3>
+                    <p>Specialized care for bones, joints, and musculoskeletal system.</p>
+                    <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-baby"></i></div>
+                    <h3>Pediatrics</h3>
+                    <p>Dedicated healthcare for infants, children, and adolescents.</p>
+                    <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-brain"></i></div>
+                    <h3>Neurology</h3>
+                    <p>Expert diagnosis and treatment for neurological disorders.</p>
+                    <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Departments Section -->
+    <section class="departments" id="departments">
+        <div class="container">
+            <h2 class="section-title">Our <span>Departments</span></h2>
+            <div class="department-tabs">
+                <button class="tab-btn active" data-tab="cardiology">Cardiology</button>
+                <button class="tab-btn" data-tab="neurology">Neurology</button>
+                <button class="tab-btn" data-tab="orthopedics">Orthopedics</button>
+                <button class="tab-btn" data-tab="pediatrics">Pediatrics</button>
+            </div>
+            <div class="department-content active" id="cardiology">
+                <div class="dept-image">
+                    <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Cardiology">
+                </div>
+                <div class="dept-info">
+                    <h3>Cardiology</h3>
+                    <p>Our cardiology department offers comprehensive heart care with state-of-the-art diagnostic and treatment options.</p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Echocardiography</li>
+                        <li><i class="fas fa-check"></i> Stress Testing</li>
+                        <li><i class="fas fa-check"></i> Cardiac Catheterization</li>
+                        <li><i class="fas fa-check"></i> Heart Failure Management</li>
+                    </ul>
+                    <a href="#appointment" class="btn">Book Appointment</a>
+                </div>
+            </div>
+            <!-- Other department contents will be toggled via JS -->
+            <div class="department-content" id="neurology">
+                <div class="dept-image">
+                    <img src="https://images.unsplash.com/photo-1559757175-5700dde675bc?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Neurology">
+                </div>
+                <div class="dept-info">
+                    <h3>Neurology</h3>
+                    <p>Comprehensive care for disorders of the nervous system, including brain, spine, and nerves.</p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> EEG Testing</li>
+                        <li><i class="fas fa-check"></i> Stroke Management</li>
+                        <li><i class="fas fa-check"></i> Epilepsy Treatment</li>
+                        <li><i class="fas fa-check"></i> Neuro-rehabilitation</li>
+                    </ul>
+                    <a href="#appointment" class="btn">Book Appointment</a>
+                </div>
+            </div>
+            <div class="department-content" id="orthopedics">
+                <div class="dept-image">
+                    <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Orthopedics">
+                </div>
+                <div class="dept-info">
+                    <h3>Orthopedics</h3>
+                    <p>Specialized care for bones, joints, ligaments, tendons, and muscles.</p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Joint Replacement</li>
+                        <li><i class="fas fa-check"></i> Sports Medicine</li>
+                        <li><i class="fas fa-check"></i> Fracture Care</li>
+                        <li><i class="fas fa-check"></i> Physical Therapy</li>
+                    </ul>
+                    <a href="#appointment" class="btn">Book Appointment</a>
+                </div>
+            </div>
+            <div class="department-content" id="pediatrics">
+                <div class="dept-image">
+                    <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Pediatrics">
+                </div>
+                <div class="dept-info">
+                    <h3>Pediatrics</h3>
+                    <p>Compassionate healthcare for children from birth through adolescence.</p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Well-child visits</li>
+                        <li><i class="fas fa-check"></i> Immunizations</li>
+                        <li><i class="fas fa-check"></i> Growth & Development</li>
+                        <li><i class="fas fa-check"></i> Pediatric Emergency</li>
+                    </ul>
+                    <a href="#appointment" class="btn">Book Appointment</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctors Section -->
+    <section class="doctors" id="doctors">
+        <div class="container">
+            <h2 class="section-title">Our <span>Doctors</span></h2>
+            <p class="section-subtitle">Meet our team of experienced medical professionals</p>
+            <div class="doctors-grid">
+                <div class="doctor-card">
+                    <div class="doctor-image">
+                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="Doctor">
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. James Mwangi</h3>
+                        <span class="specialty">Cardiologist</span>
+                        <p class="bio">Specializes in heart health with over 10 years of experience.</p>
+                        <a href="#appointment" class="btn">Book Appointment</a>
+                    </div>
+                </div>
+                <div class="doctor-card">
+                    <div class="doctor-image">
+                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="Doctor">
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. Sarah Johnson</h3>
+                        <span class="specialty">Pediatrician</span>
+                        <p class="bio">Dedicated to providing compassionate care for children.</p>
+                        <a href="#appointment" class="btn">Book Appointment</a>
+                    </div>
+                </div>
+                <div class="doctor-card">
+                    <div class="doctor-image">
+                        <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="Doctor">
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. David Ochieng</h3>
+                        <span class="specialty">Orthopedic Surgeon</span>
+                        <p class="bio">Expert in joint replacement and sports medicine.</p>
+                        <a href="#appointment" class="btn">Book Appointment</a>
+                    </div>
+                </div>
+                <div class="doctor-card">
+                    <div class="doctor-image">
+                        <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="Doctor">
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. Grace Wanjiku</h3>
+                        <span class="specialty">Neurologist</span>
+                        <p class="bio">Specializes in treating disorders of the nervous system.</p>
+                        <a href="#appointment" class="btn">Book Appointment</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Our <span>Patients</span> Say</h2>
+            <p class="section-subtitle">Hear from those we've had the privilege to serve</p>
+            <div class="testimonial-slider">
+                <div class="testimonial active">
+                    <div class="quote">
+                        <i class="fas fa-quote-left"></i>
+                        <p>The care I received at Wellstar was exceptional. The doctors were attentive and the facilities were top-notch. I highly recommend this hospital.</p>
+                        <i class="fas fa-quote-right"></i>
+                    </div>
+                    <div class="patient">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="Patient">
+                        <h4>Mary Wambui</h4>
+                        <p>Cardiology Patient</p>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="quote">
+                        <i class="fas fa-quote-left"></i>
+                        <p>My children have been patients here for years. The pediatric team is wonderful with kids and always makes them feel comfortable.</p>
+                        <i class="fas fa-quote-right"></i>
+                    </div>
+                    <div class="patient">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="Patient">
+                        <h4>John Kamau</h4>
+                        <p>Parent</p>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="quote">
+                        <i class="fas fa-quote-left"></i>
+                        <p>After my knee replacement surgery, the orthopedic team helped me through recovery every step of the way. I'm back to my active lifestyle!</p>
+                        <i class="fas fa-quote-right"></i>
+                    </div>
+                    <div class="patient">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="Patient">
+                        <h4>Susan Njeri</h4>
+                        <p>Orthopedic Patient</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-controls">
+                <button id="prevTestimonial"><i class="fas fa-chevron-left"></i></button>
+                <div class="testimonial-dots">
+                    <span class="dot active" data-index="0"></span>
+                    <span class="dot" data-index="1"></span>
+                    <span class="dot" data-index="2"></span>
+                </div>
+                <button id="nextTestimonial"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment Section -->
+    <section class="appointment" id="appointment">
+        <div class="container">
+            <div class="appointment-form">
+                <h2 class="section-title">Book <span>Appointment</span></h2>
+                <form>
+                    <div class="form-group">
+                        <input type="text" placeholder="Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Email Address" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" placeholder="Phone Number" required>
+                    </div>
+                    <div class="form-group">
+                        <select required>
+                            <option value="">Select Department</option>
+                            <option value="cardiology">Cardiology</option>
+                            <option value="neurology">Neurology</option>
+                            <option value="orthopedics">Orthopedics</option>
+                            <option value="pediatrics">Pediatrics</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <input type="date" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Message (Optional)"></textarea>
+                    </div>
+                    <button type="submit" class="btn">Submit</button>
+                </form>
+            </div>
+            <div class="appointment-image">
+                <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Appointment">
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact <span>Us</span></h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="info-box">
+                        <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="details">
+                            <h3>Address</h3>
+                            <p>Utawala Shopping Mall, Eastern Bypass, Nairobi</p>
+                        </div>
+                    </div>
+                    <div class="info-box">
+                        <div class="icon"><i class="fas fa-phone"></i></div>
+                        <div class="details">
+                            <h3>Phone</h3>
+                            <p>+254 711 222 333</p>
+                        </div>
+                    </div>
+                    <div class="info-box">
+                        <div class="icon"><i class="fas fa-envelope"></i></div>
+                        <div class="details">
+                            <h3>Email</h3>
+                            <p>info@wellstarhospital.co.ke</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.845!2d36.927!3d-1.286!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMcKwMTcnMDkuNiJTIDM2wrA1NSc0MS4yIkU!5e0!3m2!1sen!2ske!4v1600000000000!5m2!1sen!2ske" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Subscribe to Our Newsletter</h2>
+                <p>Get the latest health tips and hospital news delivered to your inbox.</p>
+            </div>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Your Email Address" required>
+                <button type="submit"><i class="fas fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>WELLSTAR Hospital</h3>
+                    <p>Providing quality healthcare services to the community with compassion and excellence.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home"><i class="fas fa-chevron-right"></i>Home</a></li>
+                        <li><a href="#about"><i class="fas fa-chevron-right"></i>About Us</a></li>
+                        <li><a href="#services"><i class="fas fa-chevron-right"></i>Services</a></li>
+                        <li><a href="#doctors"><i class="fas fa-chevron-right"></i>Doctors</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i>Cardiology</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i>Neurology</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i>Orthopedics</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i>Pediatrics</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i>Utawala Shopping Mall, Eastern Bypass, Nairobi</a></li>
+                        <li><a href="tel:+254711222333"><i class="fas fa-phone"></i>+254 711 222 333</a></li>
+                        <li><a href="mailto:info@wellstarhospital.co.ke"><i class="fas fa-envelope"></i>info@wellstarhospital.co.ke</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <div class="container">
+                <p>&copy; 2023 WELLSTAR Hospital. All Rights Reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script>
+        // Hero Slider
+        const slides = document.querySelectorAll('.slide');
+        let currentSlide = 0;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        document.getElementById('nextSlide').addEventListener('click', nextSlide);
+        document.getElementById('prevSlide').addEventListener('click', prevSlide);
+
+        setInterval(nextSlide, 5000);
+
+        // Testimonial Slider
+        const testimonials = document.querySelectorAll('.testimonial');
+        const dots = document.querySelectorAll('.dot');
+        let currentTestimonial = 0;
+
+        function showTestimonial(index) {
+            testimonials.forEach((t, i) => {
+                t.classList.toggle('active', i === index);
+            });
+            dots.forEach((d, i) => {
+                d.classList.toggle('active', i === index);
+            });
+        }
+
+        function nextTestimonial() {
+            currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+            showTestimonial(currentTestimonial);
+        }
+
+        function prevTestimonial() {
+            currentTestimonial = (currentTestimonial - 1 + testimonials.length) % testimonials.length;
+            showTestimonial(currentTestimonial);
+        }
+
+        document.getElementById('nextTestimonial').addEventListener('click', nextTestimonial);
+        document.getElementById('prevTestimonial').addEventListener('click', prevTestimonial);
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentTestimonial = index;
+                showTestimonial(currentTestimonial);
+            });
+        });
+
+        setInterval(nextTestimonial, 6000);
+
+        // Department Tabs
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const deptContents = document.querySelectorAll('.department-content');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const target = btn.getAttribute('data-tab');
+                deptContents.forEach(content => {
+                    content.classList.toggle('active', content.id === target);
+                });
+            });
+        });
+
+        // Hamburger Menu
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Back to Top
+        const backToTop = document.querySelector('.back-to-top');
+
+        window.addEventListener('scroll', () => {
+            backToTop.classList.toggle('active', window.scrollY > 300);
+        });
+
+        backToTop.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Active nav link on scroll
+        const sections = document.querySelectorAll('section[id]');
+        const navLinksAll = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinksAll.forEach(link => {
+                link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+            });
+        });
+    </script>
+</body>
+</html>
         <nav>
             <div class="container">
                 <div class="logo">
